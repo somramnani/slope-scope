@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f4f8f8; font-family: Arial, Helvetica, sans-serif; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+@layer components {
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2; }
+  .eyebrow { @apply text-[10px] font-bold uppercase tracking-[.16em] text-slate-500; }
+  .section-title { @apply mt-1 text-xl font-black tracking-tight text-slate-950; }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.hero-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(14, 165, 233, .30), transparent 24rem),
+    radial-gradient(circle at 55% 108%, rgba(34, 197, 94, .14), transparent 28rem),
+    linear-gradient(120deg, transparent 45%, rgba(125, 211, 252, .08) 45.5%, transparent 46.2%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.resort-map-marker {
+  display: grid; place-items: center; width: 38px; height: 38px; border: 3px solid white;
+  border-radius: 999px 999px 999px 0; background: #0f172a; color: white; box-shadow: 0 6px 18px rgba(15, 23, 42, .24);
+  transform: rotate(-45deg); transition: transform .15s ease, background .15s ease;
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.resort-map-marker span { transform: rotate(45deg); font-weight: 900; }
+.resort-map-marker:hover, .resort-map-marker.is-selected { background: #0284c7; transform: rotate(-45deg) scale(1.15); z-index: 2; }
+.maplibregl-ctrl-group { border-radius: 12px !important; overflow: hidden; box-shadow: 0 5px 20px rgba(15, 23, 42, .14) !important; }
+.maplibregl-ctrl-group button { width: 34px !important; height: 34px !important; }
