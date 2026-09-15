@@ -2,6 +2,8 @@
 
 An app that shows cameras of ski mountains in the northeast area
 
+https://github.com/user-attachments/assets/bcf7763e-8410-40a0-9266-8b06df94ea60
+
 ## Getting Started
 
 First, run the development server:
