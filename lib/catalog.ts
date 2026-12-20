@@ -33,6 +33,8 @@ export const seedResorts: Resort[] = [
     region: "Catskills",
     latitude: 42.1396,
     longitude: -74.5029,
+    weatherLocation: "Highmount, NY",
+    weatherUrl: "https://weather.com/us/new-york/pine-hill/postcode/12441/today",
     officialUrl: "https://www.belleayre.com/",
     tagline: "A classic Catskills day with a high-mountain feel.",
     cameras: [
@@ -57,6 +59,8 @@ export const seedResorts: Resort[] = [
     region: "Catskills",
     latitude: 42.2146,
     longitude: -74.2151,
+    weatherLocation: "Hunter, NY",
+    weatherUrl: "https://weather.com/us/new-york/hunter/postcode/12442/today",
     officialUrl: "https://www.huntermtn.com/",
     tagline:
       "Big vertical, classic East Coast laps, and a deep camera network.",
@@ -83,6 +87,8 @@ export const seedResorts: Resort[] = [
     region: "Catskills",
     latitude: 42.2924,
     longitude: -74.2564,
+    weatherLocation: "Windham, NY",
+    weatherUrl: "https://weather.com/us/new-york/windham/postcode/12496/today",
     officialUrl: "https://windhammountainclub.com/",
     tagline: "A polished Catskills escape with terrain for a full weekend.",
     cameras: [
@@ -107,6 +113,8 @@ export const seedResorts: Resort[] = [
     region: "Catskills",
     latitude: 42.2813,
     longitude: -74.653,
+    weatherLocation: "Roxbury, NY",
+    weatherUrl: "https://weather.com/us/new-york/roxbury/postcode/12474/today",
     officialUrl: "https://plattekill.com/",
     tagline: "Independent, family-run skiing with steep Catskills character.",
     cameras: [
@@ -131,6 +139,8 @@ export const seedResorts: Resort[] = [
     region: "Berkshires",
     latitude: 42.1726,
     longitude: -73.4838,
+    weatherLocation: "Hillsdale, NY",
+    weatherUrl: "https://weather.com/us/new-york/hillsdale/postcode/12529/today",
     officialUrl: "https://www.catamountski.com/",
     tagline:
       "A compact NY–MA border mountain with a surprisingly varied pitch.",
@@ -156,6 +166,8 @@ export const seedResorts: Resort[] = [
     region: "Adirondacks",
     latitude: 43.6757,
     longitude: -74.006,
+    weatherLocation: "North Creek, NY",
+    weatherUrl: "https://weather.com/us/new-york/north-creek/postcode/12853/today",
     officialUrl: "https://goremountain.com/",
     tagline: "New York’s largest ski mountain, made for long Adirondack days.",
     cameras: [
@@ -180,6 +192,8 @@ export const seedResorts: Resort[] = [
     region: "New Jersey",
     latitude: 41.1909,
     longitude: -74.5082,
+    weatherLocation: "Vernon, NJ",
+    weatherUrl: "https://weather.com/us/new-jersey/vernon/postcode/07462/today",
     officialUrl: "https://mountaincreek.com/",
     tagline:
       "The quick-hit North Jersey escape for park laps and night skiing.",
@@ -205,6 +219,8 @@ export const seedResorts: Resort[] = [
     region: "Hudson Valley",
     latitude: 41.5468,
     longitude: -73.5854,
+    weatherLocation: "Patterson, NY",
+    weatherUrl: "https://weather.com/us/new-york/patterson/postcode/12563/today",
     officialUrl: "https://thunderridgeski.com/",
     tagline: "A low-commitment Hudson Valley day for local skiers and riders.",
     cameras: [
@@ -229,6 +245,8 @@ export const seedResorts: Resort[] = [
     region: "Adirondacks",
     latitude: 43.3075,
     longitude: -73.6474,
+    weatherLocation: "Queensbury, NY",
+    weatherUrl: "https://weather.com/us/new-york/queensbury/postcode/12804/today",
     officialUrl: "https://westmountain.com/",
     tagline:
       "A friendly, accessible option close to Glens Falls and Lake George.",
@@ -254,6 +272,8 @@ export const seedResorts: Resort[] = [
     region: "Adirondacks",
     latitude: 44.3658,
     longitude: -73.9026,
+    weatherLocation: "Wilmington, NY",
+    weatherUrl: "https://weather.com/us/new-york/wilmington/postcode/12997/today",
     officialUrl: "https://whiteface.com/",
     tagline:
       "Olympic history, massive views, and the greatest vertical in the East.",

@@ -21,6 +21,7 @@ export async function getResorts(): Promise<Resort[]> {
     if (error || !data?.length) return seedResorts;
 
     return data.map((row) => {
+      const catalogResort = seedResorts.find((resort) => resort.slug === row.slug);
       const source = row.operations_sources?.[0];
       const snapshot = row.operations_snapshots?.sort((a: { observed_at: string }, b: { observed_at: string }) => b.observed_at.localeCompare(a.observed_at))?.[0];
       return {
@@ -31,6 +32,8 @@ export async function getResorts(): Promise<Resort[]> {
         region: row.region,
         latitude: Number(row.latitude),
         longitude: Number(row.longitude),
+        weatherLocation: catalogResort?.weatherLocation,
+        weatherUrl: catalogResort?.weatherUrl,
         officialUrl: row.official_url,
         tagline: row.tagline,
         cameras: (row.cameras ?? []).map((camera: Record<string, unknown>) => ({

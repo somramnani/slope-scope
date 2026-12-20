@@ -32,6 +32,8 @@ export interface Resort {
   region: string;
   latitude: number;
   longitude: number;
+  weatherLocation?: string;
+  weatherUrl?: string;
   officialUrl: string;
   tagline: string;
   cameras: Camera[];
