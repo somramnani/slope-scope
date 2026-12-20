@@ -55,3 +55,7 @@ export async function getResorts(): Promise<Resort[]> {
     return seedResorts;
   }
 }
+
+export async function getResortBySlug(slug: string): Promise<Resort | undefined> {
+  return (await getResorts()).find((resort) => resort.slug === slug);
+}

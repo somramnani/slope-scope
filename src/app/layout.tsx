@@ -4,13 +4,20 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SlopeScope | Ski conditions, at a glance",
-  description: "A curated view of NY and NJ mountain cameras, official conditions, and local forecasts."
+  description:
+    "A curated view of NY and NJ mountain cameras, official conditions, and local forecasts.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+  modal,
+}: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {modal}
+      </body>
     </html>
   );
 }
