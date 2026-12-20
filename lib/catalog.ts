@@ -34,7 +34,8 @@ export const seedResorts: Resort[] = [
     latitude: 42.1396,
     longitude: -74.5029,
     weatherLocation: "Highmount, NY",
-    weatherUrl: "https://weather.com/us/new-york/pine-hill/postcode/12441/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/pine-hill/postcode/12441/today",
     officialUrl: "https://www.belleayre.com/",
     tagline: "A classic Catskills day with a high-mountain feel.",
     cameras: [
@@ -140,7 +141,8 @@ export const seedResorts: Resort[] = [
     latitude: 42.1726,
     longitude: -73.4838,
     weatherLocation: "Hillsdale, NY",
-    weatherUrl: "https://weather.com/us/new-york/hillsdale/postcode/12529/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/hillsdale/postcode/12529/today",
     officialUrl: "https://www.catamountski.com/",
     tagline:
       "A compact NY–MA border mountain with a surprisingly varied pitch.",
@@ -167,7 +169,8 @@ export const seedResorts: Resort[] = [
     latitude: 43.6757,
     longitude: -74.006,
     weatherLocation: "North Creek, NY",
-    weatherUrl: "https://weather.com/us/new-york/north-creek/postcode/12853/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/north-creek/postcode/12853/today",
     officialUrl: "https://goremountain.com/",
     tagline: "New York’s largest ski mountain, made for long Adirondack days.",
     cameras: [
@@ -220,7 +223,8 @@ export const seedResorts: Resort[] = [
     latitude: 41.5468,
     longitude: -73.5854,
     weatherLocation: "Patterson, NY",
-    weatherUrl: "https://weather.com/us/new-york/patterson/postcode/12563/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/patterson/postcode/12563/today",
     officialUrl: "https://thunderridgeski.com/",
     tagline: "A low-commitment Hudson Valley day for local skiers and riders.",
     cameras: [
@@ -246,7 +250,8 @@ export const seedResorts: Resort[] = [
     latitude: 43.3075,
     longitude: -73.6474,
     weatherLocation: "Queensbury, NY",
-    weatherUrl: "https://weather.com/us/new-york/queensbury/postcode/12804/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/queensbury/postcode/12804/today",
     officialUrl: "https://westmountain.com/",
     tagline:
       "A friendly, accessible option close to Glens Falls and Lake George.",
@@ -273,7 +278,8 @@ export const seedResorts: Resort[] = [
     latitude: 44.3658,
     longitude: -73.9026,
     weatherLocation: "Wilmington, NY",
-    weatherUrl: "https://weather.com/us/new-york/wilmington/postcode/12997/today",
+    weatherUrl:
+      "https://weather.com/us/new-york/wilmington/postcode/12997/today",
     officialUrl: "https://whiteface.com/",
     tagline:
       "Olympic history, massive views, and the greatest vertical in the East.",

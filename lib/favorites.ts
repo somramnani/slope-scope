@@ -4,12 +4,18 @@ const EMPTY_FAVORITES: string[] = [];
 let cachedStoredValue: string | null = null;
 let cachedFavorites: string[] = EMPTY_FAVORITES;
 
-export interface StorageLike { getItem(key: string): string | null; setItem(key: string, value: string): void; }
+export interface StorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
 
 export function readFavorites(storage: StorageLike): string[] {
   try {
     const parsed: unknown = JSON.parse(storage.getItem(FAVORITES_KEY) ?? "[]");
-    return Array.isArray(parsed) && parsed.every((value) => typeof value === "string") ? parsed : [];
+    return Array.isArray(parsed) &&
+      parsed.every((value) => typeof value === "string")
+      ? parsed
+      : [];
   } catch {
     return [];
   }
