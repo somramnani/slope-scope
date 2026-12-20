@@ -8,11 +8,15 @@ import type { Resort } from "@/lib/types";
  */
 export async function getResorts(): Promise<Resort[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return seedResorts;
 
   try {
-    const supabase = createClient(url, key, { auth: { persistSession: false } });
+    const supabase = createClient(url, key, {
+      auth: { persistSession: false },
+    });
     const { data, error } = await supabase
       .from("resorts")
       .select("*, cameras(*), operations_sources(*), operations_snapshots(*)")
@@ -21,9 +25,14 @@ export async function getResorts(): Promise<Resort[]> {
     if (error || !data?.length) return seedResorts;
 
     return data.map((row) => {
-      const catalogResort = seedResorts.find((resort) => resort.slug === row.slug);
+      const catalogResort = seedResorts.find(
+        (resort) => resort.slug === row.slug,
+      );
       const source = row.operations_sources?.[0];
-      const snapshot = row.operations_snapshots?.sort((a: { observed_at: string }, b: { observed_at: string }) => b.observed_at.localeCompare(a.observed_at))?.[0];
+      const snapshot = row.operations_snapshots?.sort(
+        (a: { observed_at: string }, b: { observed_at: string }) =>
+          b.observed_at.localeCompare(a.observed_at),
+      )?.[0];
       return {
         id: row.id,
         slug: row.slug,
@@ -37,18 +46,28 @@ export async function getResorts(): Promise<Resort[]> {
         officialUrl: row.official_url,
         tagline: row.tagline,
         cameras: (row.cameras ?? []).map((camera: Record<string, unknown>) => ({
-          id: camera.id, label: camera.label, sourceUrl: camera.source_url, sourceName: camera.source_name,
-          displayMode: camera.display_mode, embedUrl: camera.embed_url ?? undefined, sourceCheckedAt: camera.source_checked_at,
-          status: camera.status
+          id: camera.id,
+          label: camera.label,
+          sourceUrl: camera.source_url,
+          sourceName: camera.source_name,
+          displayMode: camera.display_mode,
+          embedUrl: camera.embed_url ?? undefined,
+          sourceCheckedAt: camera.source_checked_at,
+          status: camera.status,
         })),
         operations: {
           sourceName: source?.source_name ?? row.name,
           sourceUrl: source?.source_url ?? row.official_url,
-          status: snapshot ? "Official report available" : "Check official report",
+          status: snapshot
+            ? "Official report available"
+            : "Check official report",
           updatedAt: snapshot?.observed_at,
-          liftsOpen: snapshot?.lifts_open, liftsTotal: snapshot?.lifts_total,
-          trailsOpen: snapshot?.trails_open, trailsTotal: snapshot?.trails_total, snowfall24hIn: snapshot?.snowfall_24h_in
-        }
+          liftsOpen: snapshot?.lifts_open,
+          liftsTotal: snapshot?.lifts_total,
+          trailsOpen: snapshot?.trails_open,
+          trailsTotal: snapshot?.trails_total,
+          snowfall24hIn: snapshot?.snowfall_24h_in,
+        },
       } as Resort;
     });
   } catch {
@@ -56,6 +75,8 @@ export async function getResorts(): Promise<Resort[]> {
   }
 }
 
-export async function getResortBySlug(slug: string): Promise<Resort | undefined> {
+export async function getResortBySlug(
+  slug: string,
+): Promise<Resort | undefined> {
   return (await getResorts()).find((resort) => resort.slug === slug);
 }

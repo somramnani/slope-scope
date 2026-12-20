@@ -14,11 +14,9 @@ export function WeatherPanel({ resort }: { resort: Resort }) {
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((data: WeatherSummary) => setWeather(data))
       .catch((exception: unknown) => {
-        if (
-          !(
-            exception instanceof DOMException && exception.name === "AbortError"
-          )
-        )
+        if (!(
+          exception instanceof DOMException && exception.name === "AbortError"
+        ))
           setError(true);
       });
     return () => controller.abort();

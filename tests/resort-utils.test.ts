@@ -4,13 +4,22 @@ import { filterResorts, distanceMiles, isStale } from "../lib/resort-utils";
 
 describe("resort helpers", () => {
   it("calculates meaningful distances", () => {
-    const distance = distanceMiles({ latitude: 40.7128, longitude: -74.006 }, seedResorts.find((resort) => resort.id === "mountain-creek")!);
+    const distance = distanceMiles(
+      { latitude: 40.7128, longitude: -74.006 },
+      seedResorts.find((resort) => resort.id === "mountain-creek")!,
+    );
     expect(distance).toBeGreaterThan(35);
     expect(distance).toBeLessThan(60);
   });
 
   it("combines search, state, and favorites filters", () => {
-    const results = filterResorts(seedResorts, "mountain", ["NJ"], ["mountain-creek"], true);
+    const results = filterResorts(
+      seedResorts,
+      "mountain",
+      ["NJ"],
+      ["mountain-creek"],
+      true,
+    );
     expect(results.map((resort) => resort.id)).toEqual(["mountain-creek"]);
   });
 
