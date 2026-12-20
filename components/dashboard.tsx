@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { ResortMap } from "@/components/resort-map";
 import { WeatherBadge } from "@/components/weather-badge";
@@ -22,6 +23,7 @@ import type { Resort } from "@/lib/types";
 type GeoState = "idle" | "loading" | "ready" | "denied" | "unavailable";
 
 export function Dashboard({ resorts }: { resorts: Resort[] }) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [states, setStates] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -68,6 +70,13 @@ export function Dashboard({ resorts }: { resorts: Resort[] }) {
       : [...favorites, id];
     writeFavorites(window.localStorage, next);
     notifyFavoritesChanged();
+  }
+
+  function openResort(id: string) {
+    const resort = resorts.find((entry) => entry.id === id);
+    if (!resort) return;
+    setSelectedId(id);
+    router.push(`/resorts/${resort.slug}`, { scroll: false });
   }
 
   function useLocation() {
@@ -235,6 +244,8 @@ export function Dashboard({ resorts }: { resorts: Resort[] }) {
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/resorts/${resort.slug}`}
+                          scroll={false}
+                          onNavigate={() => setSelectedId(resort.id)}
                           className="focus-ring block rounded-md pr-1"
                         >
                           <div className="flex items-start justify-between gap-3">
@@ -250,14 +261,14 @@ export function Dashboard({ resorts }: { resorts: Resort[] }) {
                           <p className="mt-1 line-clamp-1 text-sm text-slate-500">
                             {resort.tagline}
                           </p>
+                          <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                              {resort.cameras.length} official cam
+                              {resort.cameras.length === 1 ? "" : "s"}
+                            </span>
+                            <WeatherBadge resort={resort} compact />
+                          </div>
                         </Link>
-                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                          <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
-                            {resort.cameras.length} official cam
-                            {resort.cameras.length === 1 ? "" : "s"}
-                          </span>
-                          <WeatherBadge resort={resort} compact />
-                        </div>
                       </div>
                     </div>
                   </article>
@@ -287,7 +298,7 @@ export function Dashboard({ resorts }: { resorts: Resort[] }) {
             <ResortMap
               resorts={visibleResorts}
               selectedId={selected?.id ?? null}
-              onSelect={setSelectedId}
+              onSelect={openResort}
             />
             {selected && (
               <div className="border-t border-slate-200 bg-white p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
@@ -303,20 +314,16 @@ export function Dashboard({ resorts }: { resorts: Resort[] }) {
                     linked below
                   </p>
                 </div>
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
                   className="focus-ring mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-800 sm:mt-0"
-                  href={
-                    selected.cameras[0]?.sourceUrl ??
-                    `/resorts/${selected.slug}`
-                  }
+                  href={`/resorts/${selected.slug}`}
+                  scroll={false}
                 >
                   View cameras{" "}
                   <span className="ml-2" aria-hidden="true">
                     →
                   </span>
-                </a>
+                </Link>
               </div>
             )}
           </section>
