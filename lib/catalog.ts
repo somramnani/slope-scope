@@ -122,7 +122,7 @@ export const seedResorts: Resort[] = [
       officialCamera(
         "plattekill-mountain",
         "Mountain cams",
-        "https://plattekill.com/",
+        "https://plattekill.com/on-the-trail/#webCams",
         "Plattekill Mountain",
       ),
     ],
@@ -150,7 +150,7 @@ export const seedResorts: Resort[] = [
       officialCamera(
         "catamount-mountain",
         "Official mountain view",
-        "https://www.catamountski.com/",
+        "https://catamountski.com/winter/the-mountain/mountain-conditions",
         "Catamount Mountain Resort",
       ),
     ],
@@ -177,7 +177,7 @@ export const seedResorts: Resort[] = [
       officialCamera(
         "gore-mountain",
         "Official mountain view",
-        "https://goremountain.com/",
+        "https://goremountain.com/the-mountain/webcam/",
         "Gore Mountain",
       ),
     ],
@@ -231,7 +231,7 @@ export const seedResorts: Resort[] = [
       officialCamera(
         "thunder-ridge-mountain",
         "Official mountain view",
-        "https://thunderridgeski.com/",
+        "https://thunderridgeski.com/the-mountain/snow-report/",
         "Thunder Ridge",
       ),
     ],
@@ -259,7 +259,7 @@ export const seedResorts: Resort[] = [
       officialCamera(
         "west-mountain-mountain",
         "Official mountain view",
-        "https://westmountain.com/",
+        "https://westmountain.com/trail-conditions/",
         "West Mountain",
       ),
     ],
